@@ -35,7 +35,8 @@ const firebaseConfig = {
   appId: "1:436457100278:web:dac0755eb8fedbdd512dd7",
   measurementId: "G-R7D94KDJYN"
 };
-let db = null, auth = null, fbUser = null;
+const MASTER_EMAILS = ['juyoungjeong@gmail.com'];
+let db = null, auth = null, fbUser = null, isMaster = false;
 if (firebaseConfig.apiKey) {
   firebase.initializeApp(firebaseConfig);
   auth = firebase.auth();
@@ -1073,6 +1074,7 @@ function initFirebase() {
 
   auth.onAuthStateChanged(async function(user) {
     fbUser = user;
+    isMaster = user && MASTER_EMAILS.includes(user.email);
     if (user) {
       document.getElementById('loginBtn').style.display = 'none';
       document.getElementById('userBadge').style.display = 'block';
@@ -1082,6 +1084,7 @@ function initFirebase() {
       await loadFromFirestore();
       await loadSolvedFromFirestore();
       await checkPremiumStatus();
+      if (isMaster) state.isPremium = true;
       await loadServerQuizCount();
       updateFreeLimitStatus();
     } else {
@@ -1112,6 +1115,7 @@ async function handleLogout() {
     var uid = fbUser.uid;
     await auth.signOut();
     fbUser = null;
+    isMaster = false;
     // 모든 상태 초기화
     state.stats = {total:0,correct:0,types:{},daily:{},levels:{}};
     state.streak = 0; state.lastDate = ''; state.badges = {};
@@ -1554,6 +1558,7 @@ function closePaymentModal() {
 }
 
 async function checkFreeLimit() {
+  if (isMaster) return true;
   // 기출문제는 무료 무제한
   return true;
 }
@@ -1561,6 +1566,15 @@ async function checkFreeLimit() {
 function updateFreeLimitStatus() {
   const el = document.getElementById('freeLimitStatus');
   if (!el) return;
+  if (isMaster) {
+    el.innerHTML = '<div style="background:linear-gradient(135deg,rgba(255,215,0,0.15),rgba(255,100,0,0.1));border:1.5px solid rgba(255,215,0,0.4);border-radius:14px;padding:14px 16px;">'
+      + '<div style="display:flex;align-items:center;gap:10px;">'
+      + '<span style="font-size:24px;">🔑</span>'
+      + '<div><div style="font-size:14px;font-weight:800;color:#ffd700;">Master | 무제한</div>'
+      + '<div style="font-size:12px;color:#999;">관리자 계정</div>'
+      + '</div></div></div>';
+    return;
+  }
   const todayCount = getTodayQuizCount();
   const limit = state.isPremium ? PREMIUM_DAILY_LIMIT : FREE_DAILY_LIMIT;
   const remain = Math.max(0, limit - todayCount);
