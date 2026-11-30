@@ -2018,7 +2018,7 @@ const QUESTION_BANK = [
   {
     "_qid": "G-0133",
     "_type": "statistics",
-    "type": "벡터",
+    "type": "적분",
     "year": 2026,
     "exam": "9월 모의평가",
     "questionNum": 26,
@@ -4034,7 +4034,7 @@ const QUESTION_BANK = [
   {
     "_qid": "G-0266",
     "_type": "prob_stat",
-    "type": "집합·명제",
+    "type": "지수·로그",
     "year": 2024,
     "exam": "6월 모의평가",
     "questionNum": 21,
@@ -8998,7 +8998,7 @@ const QUESTION_BANK = [
   {
     "_qid": "G-0609",
     "_type": "limit_continuity",
-    "type": "수열의 극한·급수",
+    "type": "적분",
     "year": 2021,
     "exam": "9월 모의평가",
     "questionNum": 25,
@@ -11263,7 +11263,7 @@ const QUESTION_BANK = [
   {
     "_qid": "G-0754",
     "_type": "math_ga",
-    "type": "벡터",
+    "type": "미분",
     "year": 2020,
     "exam": "9월 모의평가",
     "questionNum": 23,
@@ -12627,7 +12627,7 @@ const QUESTION_BANK = [
   {
     "_qid": "G-0841",
     "_type": "trigonometry",
-    "type": "벡터",
+    "type": "적분",
     "year": 2019,
     "exam": "6월 모의평가",
     "questionNum": 8,
@@ -12707,7 +12707,7 @@ const QUESTION_BANK = [
   {
     "_qid": "G-0846",
     "_type": "trigonometry",
-    "type": "벡터",
+    "type": "미분",
     "year": 2019,
     "exam": "6월 모의평가",
     "questionNum": 13,
@@ -15628,7 +15628,7 @@ const QUESTION_BANK = [
   {
     "_qid": "G-1036",
     "_type": "math_na",
-    "type": "적분",
+    "type": "미분",
     "year": 2018,
     "exam": "6월 모의평가",
     "questionNum": 30,
@@ -16985,7 +16985,7 @@ const QUESTION_BANK = [
   {
     "_qid": "G-1125",
     "_type": "sequence",
-    "type": "수열",
+    "type": "경우의 수",
     "year": 2017,
     "exam": "수능",
     "questionNum": 21,
