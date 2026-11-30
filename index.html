@@ -1072,6 +1072,30 @@ function initFirebase() {
   if (!auth) { document.getElementById('loginBtn').style.display = 'none'; return; }
   document.getElementById('loginBtn').style.display = 'block';
 
+  // SSO: 허브에서 전달받은 auth_token으로 자동 로그인
+  (async function ssoAutoLogin() {
+    const params = new URLSearchParams(window.location.search);
+    const authToken = params.get('auth_token');
+    if (authToken && auth && !auth.currentUser) {
+      try {
+        const res = await fetch('/api/auth-exchange', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id_token: authToken })
+        });
+        if (res.ok) {
+          const { custom_token } = await res.json();
+          await auth.signInWithCustomToken(custom_token);
+          // URL에서 token 파라미터 제거 (보안)
+          const cleanUrl = window.location.origin + window.location.pathname;
+          window.history.replaceState({}, '', cleanUrl);
+        }
+      } catch(e) {
+        console.error('SSO 자동 로그인 실패:', e);
+      }
+    }
+  })();
+
   auth.onAuthStateChanged(async function(user) {
     fbUser = user;
     isMaster = user && MASTER_EMAILS.includes(user.email);

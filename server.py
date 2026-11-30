@@ -8,6 +8,8 @@ import os
 import random
 from datetime import date
 from urllib.parse import urlparse, parse_qs, unquote
+import firebase_admin
+from firebase_admin import credentials, auth as fb_auth
 
 PORT = int(os.environ.get('PORT', 8080))
 SERVER_API_KEY = os.environ.get('CLAUDE_API_KEY', '')
@@ -134,6 +136,17 @@ def filter_questions(pool, q_type='', year='', exam='', difficulty='', exclude_s
     return result
 
 
+# Firebase Admin SDK 초기화 (SSO용)
+_fb_cred_json = os.environ.get('FIREBASE_SERVICE_ACCOUNT', '')
+if _fb_cred_json:
+    try:
+        import json as _json
+        _cred = credentials.Certificate(_json.loads(_fb_cred_json))
+        firebase_admin.initialize_app(_cred)
+        print("✅ Firebase Admin SDK 초기화 완료")
+    except Exception as e:
+        print(f"⚠️ Firebase Admin SDK 초기화 실패: {e}")
+
 class AppHandler(http.server.SimpleHTTPRequestHandler):
 
     def __init__(self, *args, **kwargs):
@@ -229,6 +242,28 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
         super().do_GET()
 
     def do_POST(self):
+        if self.path == '/api/auth-exchange':
+            content_length = int(self.headers.get('Content-Length', 0))
+            body = self.rfile.read(content_length)
+            data = json.loads(body) if body else {}
+            id_token = data.get('id_token', '')
+            try:
+                decoded = fb_auth.verify_id_token(id_token)
+                uid = decoded['uid']
+                custom_token = fb_auth.create_custom_token(uid)
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json')
+                self.send_header('Access-Control-Allow-Origin', '*')
+                self.end_headers()
+                self.wfile.write(json.dumps({'custom_token': custom_token.decode('utf-8') if isinstance(custom_token, bytes) else custom_token}).encode())
+            except Exception as e:
+                self.send_response(401)
+                self.send_header('Content-Type', 'application/json')
+                self.send_header('Access-Control-Allow-Origin', '*')
+                self.end_headers()
+                self.wfile.write(json.dumps({'error': str(e)}).encode())
+            return
+
         # --- /api/quiz-count (POST) — 문제 풀이 카운트 증가 ---
         if self.path == '/api/quiz-count':
             content_length = int(self.headers.get('Content-Length', 0))
