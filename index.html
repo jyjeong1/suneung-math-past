@@ -1371,7 +1371,7 @@ function switchPage(pageId) {
   document.querySelectorAll('.tab-bar button').forEach(function(b){ b.classList.remove('active'); });
   document.getElementById('page-' + pageId).classList.add('active');
   if (event && event.currentTarget) event.currentTarget.classList.add('active');
-  if (pageId === 'home') { updateWeakTypeCard(); updateFreeLimitStatus(); updatePremiumBanner(); }
+  if (pageId === 'home') { state._typeTrainingMode = null; updateWeakTypeCard(); updateFreeLimitStatus(); updatePremiumBanner(); }
   if (pageId === 'stats') { updateStatsDisplay(); renderBadges(); updateReferralUI(); }
   if (pageId === 'wrong') renderWrongNotes();
   if (pageId === 'rank') loadLeaderboard();
@@ -1718,7 +1718,7 @@ function renderMasterCurriculum() {
 }
 
 async function startMasterUnit(type) {
-  if (!checkFreeLimit()) return;
+  state._typeTrainingMode = type;
   var lv = getUnitLevel(type);
   var adaptiveLv = getAdaptiveDifficulty(type);
   var targetLv = lv === 'done' ? adaptiveLv : lv;
@@ -1908,7 +1908,7 @@ function submitAnswer() {
     updateStats(q._type, correct);
     document.getElementById('submitBtn').style.display = 'none';
     document.getElementById('afterAnswerBtns').style.display = 'flex';
-    document.getElementById('nextBtn').textContent = state.currentQuestionIndex < quizQueue.length - 1 ? '다음 문제 →' : '완료 🎉';
+    document.getElementById('nextBtn').textContent = state._typeTrainingMode ? '다음 문제 →' : state.currentQuestionIndex < quizQueue.length - 1 ? '다음 문제 →' : '완료 🎉';
   } else {
     if (state.answered || state.selectedChoice < 0) return;
     state.answered = true; stopTimer();
@@ -1933,13 +1933,18 @@ function submitAnswer() {
     updateStats(q._type, correct2);
     document.getElementById('submitBtn').style.display = 'none';
     document.getElementById('afterAnswerBtns').style.display = 'flex';
-    document.getElementById('nextBtn').textContent = state.currentQuestionIndex < quizQueue.length - 1 ? '다음 문제 →' : '완료 🎉';
+    document.getElementById('nextBtn').textContent = state._typeTrainingMode ? '다음 문제 →' : state.currentQuestionIndex < quizQueue.length - 1 ? '다음 문제 →' : '완료 🎉';
   }
 }
 
 async function nextQuestion() {
-  if (!checkFreeLimit()) return;
+  if (!state._typeTrainingMode && !checkFreeLimit()) return;
   state.currentQuestionIndex++;
+  // 단원학습: 무제한 계속
+  if (state._typeTrainingMode) {
+    await loadQuestion(state._typeTrainingMode);
+    return;
+  }
   if (state.currentQuestionIndex < quizQueue.length) {
     await loadQuestion(quizQueue[state.currentQuestionIndex]);
   } else {
