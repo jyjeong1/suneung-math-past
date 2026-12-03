@@ -697,7 +697,7 @@ body {
   </div>
 </div>
       <div style="font-size:14px; line-height:2;">
-        ✅ 단원별 + 랜덤출제 — 하루 <strong>3문제</strong><br>
+        ✅ 단원별 + 랜덤출제 — 하루 <strong>5문제</strong><br>
         ✅ 🟢🟠🔴 전 난이도 — 무료<br>
         ✅ 1231문제 정답+해설 — 무료<br>
         ✅ 오답노트 · 공식집 · 통계 — 무료<br>
@@ -772,6 +772,12 @@ body {
   </div>
 
   <div id="referralSection"></div>
+
+  <div class="stat-card">
+    <h3>🎯 적응형 난이도 현황</h3>
+    <p style="font-size:11px; color:var(--sub); margin-bottom:8px;">유형별 정답률에 따라 난이도가 자동 조절됩니다</p>
+    <div id="adaptiveDiffDisplay" style="margin-top:8px;"></div>
+  </div>
 
   <div class="stat-card">
     <h3>나의 레벨별 학습 현황</h3>
@@ -1436,14 +1442,48 @@ function saveSolvedQuestion(q) {
 }
 
 // ═══════════════════════════════════════
+// 적응형 난이도 자동 조절
+// ═══════════════════════════════════════
+function getAdaptiveDifficulty(type) {
+  var history = JSON.parse(localStorage.getItem('adaptiveHistory') || '{}');
+  var recent = (history[type] || []).slice(-10);
+  if (recent.length < 3) return 'lv2';
+  var correct = recent.filter(function(x){ return x === 1; }).length;
+  var pct = Math.round(correct / recent.length * 100);
+  if (pct >= 80) return 'lv3';
+  if (pct <= 50) return 'lv1';
+  return 'lv2';
+}
+
+function recordAdaptiveHistory(type, correct) {
+  var history = JSON.parse(localStorage.getItem('adaptiveHistory') || '{}');
+  if (!history[type]) history[type] = [];
+  history[type].push(correct ? 1 : 0);
+  if (history[type].length > 30) history[type] = history[type].slice(-30);
+  localStorage.setItem('adaptiveHistory', JSON.stringify(history));
+}
+
+function getAdaptiveLabel(type) {
+  var history = JSON.parse(localStorage.getItem('adaptiveHistory') || '{}');
+  var recent = (history[type] || []).slice(-10);
+  if (recent.length < 3) return { diff: 'lv2', label: '🟠 중 (데이터 수집 중)', pct: 0, total: recent.length };
+  var correct = recent.filter(function(x){ return x === 1; }).length;
+  var pct = Math.round(correct / recent.length * 100);
+  var diff = getAdaptiveDifficulty(type);
+  var labels = { lv1: '🟢 하', lv2: '🟠 중', lv3: '🔴 상' };
+  return { diff: diff, label: labels[diff] + ' (최근 ' + recent.length + '문제 ' + pct + '%)', pct: pct, total: recent.length };
+}
+
+// ═══════════════════════════════════════
 // getFromBank
 // ═══════════════════════════════════════
 async function getFromBank(type) {
   try {
     var uid = fbUser ? fbUser.uid : '';
+    var diff = state.currentLevel || getAdaptiveDifficulty(type);
     var res = await fetch('/api/questions', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type: type, count: 1, uid: uid, exclude: solvedQuestions.slice(-500), difficulty: state.currentLevel || '' })
+      body: JSON.stringify({ type: type, count: 1, uid: uid, exclude: solvedQuestions.slice(-500), difficulty: diff })
     });
     if (res.ok) { var questions = await res.json(); if (questions.length > 0) { questions[0]._source = 'bank'; return questions[0]; } }
     res = await fetch('/api/questions', {
@@ -1680,7 +1720,8 @@ function renderMasterCurriculum() {
 async function startMasterUnit(type) {
   if (!checkFreeLimit()) return;
   var lv = getUnitLevel(type);
-  var targetLv = lv === 'done' ? 'lv1' : lv;
+  var adaptiveLv = getAdaptiveDifficulty(type);
+  var targetLv = lv === 'done' ? adaptiveLv : lv;
   state.currentLevel = targetLv;
   localStorage.setItem('currentLevel', state.currentLevel);
   state._masterType = type;
@@ -1741,6 +1782,7 @@ async function startDailyRandom(n) {
   quizQueue = [];
   for (var i = 0; i < n; i++) quizQueue.push(masterTypes[Math.floor(Math.random()*masterTypes.length)]);
   state.currentQuestionIndex = 0; state._masterType = null; state._masterQuestions = null;
+  state.currentLevel = '';  // 랜덤 모드에서는 적응형 난이도 자동 적용
   switchToQuizPage();
   await loadQuestion(quizQueue[0]);
 }
@@ -2081,6 +2123,7 @@ function clearWrongNotes() {
 // Stats
 // ═══════════════════════════════════════
 function updateStats(type, correct) {
+  recordAdaptiveHistory(type, correct);
   state.stats.total++; if (correct) state.stats.correct++;
   incrementServerQuizCount();
   var diff = (state.currentQuiz && state.currentQuiz.difficulty) || state.currentLevel || 'lv2';
@@ -2116,6 +2159,28 @@ function updateStatsDisplay() {
   document.getElementById('statScore').textContent = getTotalScore();
   var lpRpDiv = document.getElementById('lpRpDetail');
   if (lpRpDiv) lpRpDiv.innerHTML = 'LP ' + getLPScore() + ' + RP ' + getRPScore();
+
+  // Adaptive difficulty display
+  var adaptDiv = document.getElementById('adaptiveDiffDisplay');
+  if (adaptDiv) {
+    var adaptHtml = '';
+    var adLvColors = {lv1:'#2196F3', lv2:'#FF9800', lv3:'#F44336'};
+    MASTER_UNITS.forEach(function(u) {
+      var info = getAdaptiveLabel(u.type);
+      var barColor = adLvColors[info.diff] || '#FF9800';
+      adaptHtml += '<div style="display:flex; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);">'
+        + '<span style="font-size:16px;">' + u.emoji + '</span>'
+        + '<span style="font-size:12px; font-weight:600; flex:1; min-width:60px;">' + u.name + '</span>'
+        + '<div style="flex:2; height:6px; background:var(--border); border-radius:3px; overflow:hidden;">'
+        + '<div style="height:100%; width:' + (info.total > 0 ? info.pct : 0) + '%; background:' + barColor + '; border-radius:3px;"></div></div>'
+        + '<span style="font-size:11px; font-weight:700; color:' + barColor + '; min-width:70px; text-align:right;">' + info.label + '</span>'
+        + '</div>';
+    });
+    adaptHtml += '<div style="margin-top:10px; padding:8px; background:rgba(21,101,192,0.08); border-radius:8px; font-size:11px; color:var(--sub); line-height:1.5;">'
+      + '📊 정답률 80%↑ → 🔴상 | 51~79% → 🟠중 | 50%↓ → 🟢하<br>'
+      + '3문제 이상 풀어야 적응형 난이도가 활성화됩니다</div>';
+    adaptDiv.innerHTML = adaptHtml;
+  }
 
   // Level stats
   var diffDiv = document.getElementById('myDifficultyLevel');
@@ -2289,7 +2354,7 @@ function updateMembershipUI() {
     info.innerHTML = '<div style="background:rgba(21,101,192,0.08); border-radius:10px; padding:14px; font-size:13px; line-height:1.7;"><div style="font-weight:700; margin-bottom:4px;">💎 프리미엄 회원</div><div>✅ 단원별 + 랜덤출제 하루 30문제</div><div>✅ 전 난이도 사용</div></div>';
   } else {
     badge.textContent = '무료'; badge.style.background = 'var(--border)'; badge.style.color = 'var(--sub)';
-    info.innerHTML = '<div style="background:var(--bg); border-radius:10px; padding:14px; font-size:13px; line-height:1.7;"><div style="font-weight:700; margin-bottom:8px;">현재: 무료 회원</div><div style="margin-bottom:4px;">📚 단원별 + 랜덤출제 — 하루 <strong>3문제</strong></div><div style="margin-bottom:12px;">🟢🟠🔴 전 난이도 — 무료</div><div style="background:rgba(21,101,192,0.1); border-radius:8px; padding:12px; margin-bottom:12px;"><div style="font-weight:700; color:#1565c0; margin-bottom:6px;">💎 <a href=\"https://suneung-english-ai.onrender.com/hub.html\" style=\"display:block;text-align:center;font-size:13px;padding:10px;text-decoration:none;background:linear-gradient(135deg,#0055d4,#a855f7);color:#fff;border-radius:10px;font-weight:600;margin-top:8px;\">🏠 허브에서 구독하기</a></div>';
+    info.innerHTML = '<div style="background:var(--bg); border-radius:10px; padding:14px; font-size:13px; line-height:1.7;"><div style="font-weight:700; margin-bottom:8px;">현재: 무료 회원</div><div style="margin-bottom:4px;">📚 단원별 + 랜덤출제 — 하루 <strong>5문제</strong></div><div style="margin-bottom:12px;">🟢🟠🔴 전 난이도 — 무료</div><div style="background:rgba(21,101,192,0.1); border-radius:8px; padding:12px; margin-bottom:12px;"><div style="font-weight:700; color:#1565c0; margin-bottom:6px;">💎 <a href=\"https://suneung-english-ai.onrender.com/hub.html\" style=\"display:block;text-align:center;font-size:13px;padding:10px;text-decoration:none;background:linear-gradient(135deg,#0055d4,#a855f7);color:#fff;border-radius:10px;font-weight:600;margin-top:8px;\">🏠 허브에서 구독하기</a></div>';
   }
 }
 
