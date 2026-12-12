@@ -965,8 +965,8 @@ var LEVEL_LABELS = {
 
 var LEVEL_TIMER = { lv1: 60, lv2: 120, lv3: 180 };
 
-var FREE_DAILY_LIMIT = 5;    // 무료: 수학 전체 하루 5문제 (Firebase 공유)
-var PREMIUM_DAILY_LIMIT = 30;
+var FREE_DAILY_LIMIT = 3;    // 무료: 수학 전체 하루 5문제 (Firebase 공유)
+var PREMIUM_DAILY_LIMIT = 9999;
 
 var DIFFICULTY_SCORE = { lv1: 1, lv2: 2, lv3: 3 };
 
@@ -978,6 +978,23 @@ var CIRCLE_NUMS = ['①','②','③','④','⑤'];
 function ukey(key) {
   return fbUser ? fbUser.uid.substring(0,8) + '_' + key : key;
 }
+
+// ═══════════════════════════════════════
+// 한국시간(KST) 기준 오늘 날짜
+// ═══════════════════════════════════════
+function getKSTToday() {
+  const now = new Date();
+  const kst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+  return kst.toISOString().slice(0, 10);
+}
+function getKSTDate(date) {
+  const kst = new Date(date.getTime() + 9 * 60 * 60 * 1000);
+  return kst.toISOString().slice(0, 10);
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) updateFreeLimitStatus();
+});
 
 // ═══════════════════════════════════════
 // State
@@ -1024,7 +1041,7 @@ var BADGES = [
   {id:'lv3_clear',  icon:'🏆', name:'상급 문제 정답', desc:'상(4점) 문제 정답', check: function(s){ return s.stats.levels && s.stats.levels.lv3 && s.stats.levels.lv3.correct >= 1; }},
   {id:'first',      icon:'🌱', name:'첫 걸음',     desc:'첫 문제 풀기', check: function(s){ return s.stats.total >= 1; }},
   {id:'perfect_5',  icon:'✨', name:'5연속 정답',  desc:'연속 5문제 정답', check: function(s){ return s._consecutiveCorrect >= 5; }},
-  {id:'daily_10',   icon:'📅', name:'오늘 10문제', desc:'하루에 10문제 풀기', check: function(s){ var t=new Date().toISOString().slice(0,10); return s.stats.daily && s.stats.daily[t] && s.stats.daily[t].total >= 10; }}
+  {id:'daily_10',   icon:'📅', name:'오늘 10문제', desc:'하루에 10문제 풀기', check: function(s){ var t=getKSTToday(); return s.stats.daily && s.stats.daily[t] && s.stats.daily[t].total >= 10; }}
 ];
 
 function checkBadges() {
@@ -1032,7 +1049,7 @@ function checkBadges() {
   var newBadges = [];
   BADGES.forEach(function(b) {
     if (!state.badges[b.id] && b.check(state)) {
-      state.badges[b.id] = new Date().toISOString().slice(0, 10);
+      state.badges[b.id] = getKSTToday();
       newBadges.push(b);
     }
   });
@@ -1269,7 +1286,7 @@ function updateReferralUI() {
 async function syncToFirestore() {
   if (!db || !fbUser) return;
   try {
-    var today = new Date().toISOString().slice(0, 10);
+    var today = getKSTToday();
     var daily = state.stats.daily || {};
     var todayData = daily[today] || { total: 0, correct: 0 };
     await db.collection('users').doc(fbUser.uid).set({
@@ -1329,7 +1346,7 @@ async function loadFromFirestore() {
       }
     }
     // 오늘 푼 문제 수 복원 (daily 서브컬렉션에서 직접 읽기)
-    var today = new Date().toISOString().slice(0, 10);
+    var today = getKSTToday();
     var dailyDoc = await db.collection('users').doc(fbUser.uid).collection('daily').doc(today).get();
     if (dailyDoc.exists) {
       var dd = dailyDoc.data();
@@ -1559,7 +1576,7 @@ function getTodayQuizCount() {
 async function getMathDailyTotal() {
   if (!db || !fbUser) return getTodayQuizCount();
   try {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = getKSTToday();
     const doc = await db.collection('users').doc(fbUser.uid).get();
     if (doc.exists) {
       const d = doc.data();
@@ -1573,7 +1590,7 @@ async function getMathDailyTotal() {
 async function incrementMathDaily() {
   if (!db || !fbUser) return;
   try {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = getKSTToday();
     const doc = await db.collection('users').doc(fbUser.uid).get();
     let current = 0;
     if (doc.exists) {
@@ -1623,6 +1640,7 @@ function closePaymentModal() {
 }
 
 async function checkFreeLimit() {
+  if (isMaster) return true;
   return true;
 }
 
@@ -2142,7 +2160,7 @@ function updateStats(type, correct) {
   state.stats.levels[qLevel].total++; if (correct) state.stats.levels[qLevel].correct++;
   if (state._masterType) recordMasterResult(state._masterType, qLevel, correct);
   if (!state.stats.daily) state.stats.daily = {};
-  var today = new Date().toISOString().slice(0, 10);
+  var today = getKSTToday();
   if (!state.stats.daily[today]) state.stats.daily[today] = { total: 0, correct: 0, types: {} };
   state.stats.daily[today].total++; if (correct) state.stats.daily[today].correct++;
   if (!state.stats.daily[today].types[type]) state.stats.daily[today].types[type] = { total: 0, correct: 0 };
@@ -2201,7 +2219,7 @@ function updateStatsDisplay() {
   diffDiv.innerHTML = diffHtml;
 
   // Charts
-  var days = []; for (var i = 6; i >= 0; i--) { var d = new Date(Date.now() - i * 86400000); days.push(d.toISOString().slice(0, 10)); }
+  var days = []; for (var i = 6; i >= 0; i--) { var d = new Date(Date.now() - i * 86400000); days.push(getKSTDate(d)); }
   var daily = state.stats.daily || {};
   var dayNames = ['일','월','화','수','목','금','토'];
 
@@ -2211,7 +2229,7 @@ function updateStatsDisplay() {
     var cnt = (daily[d] && daily[d].total) || 0;
     var h = cnt > 0 ? Math.max(cnt / maxTotal * 100, 8) : 0;
     var dow = dayNames[new Date(d).getDay()];
-    var isToday = d === new Date().toISOString().slice(0, 10);
+    var isToday = d === getKSTToday();
     return '<div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;"><span style="font-size:11px; font-weight:700; color:var(--primary);">' + (cnt || '') + '</span><div style="width:100%; max-width:32px; height:' + h + '%; background:' + (isToday ? 'var(--primary)' : '#b0c4de') + '; border-radius:6px 6px 0 0; min-height:' + (cnt > 0 ? '4px' : '0') + ';"></div><span style="font-size:11px; color:' + (isToday ? 'var(--primary)' : 'var(--sub)') + '; font-weight:' + (isToday ? '700' : '400') + ';">' + dow + '</span></div>';
   }).join('');
 
@@ -2220,7 +2238,7 @@ function updateStatsDisplay() {
     var dd = daily[d]; var pct2 = dd && dd.total > 0 ? Math.round(dd.correct / dd.total * 100) : -1;
     var h2 = pct2 >= 0 ? Math.max(pct2, 8) : 0;
     var color2 = pct2 >= 70 ? 'var(--correct)' : pct2 >= 50 ? 'var(--accent)' : pct2 >= 0 ? 'var(--wrong)' : '#ddd';
-    var dow2 = dayNames[new Date(d).getDay()]; var isToday2 = d === new Date().toISOString().slice(0, 10);
+    var dow2 = dayNames[new Date(d).getDay()]; var isToday2 = d === getKSTToday();
     return '<div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;"><span style="font-size:11px; font-weight:700; color:' + color2 + ';">' + (pct2 >= 0 ? pct2 + '%' : '') + '</span><div style="width:100%; max-width:32px; height:' + h2 + '%; background:' + color2 + '; border-radius:6px 6px 0 0; min-height:' + (pct2 >= 0 ? '4px' : '0') + ';"></div><span style="font-size:11px; color:' + (isToday2 ? 'var(--primary)' : 'var(--sub)') + '; font-weight:' + (isToday2 ? '700' : '400') + ';">' + dow2 + '</span></div>';
   }).join('');
 
@@ -2239,7 +2257,7 @@ function updateStatsDisplay() {
 
   // Today
   var todayDiv = document.getElementById('todayDetail');
-  var today = new Date().toISOString().slice(0, 10);
+  var today = getKSTToday();
   var td = daily[today];
   if (td && td.total > 0) {
     var tAcc = Math.round(td.correct / td.total * 100);
@@ -2257,9 +2275,9 @@ function updateStatsDisplay() {
 }
 
 function updateStreak() {
-  var today = new Date().toISOString().slice(0, 10);
+  var today = getKSTToday();
   if (state.lastDate !== today && state.stats.total > 0) {
-    var yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    var yesterday = getKSTDate(new Date(Date.now() - 86400000));
     if (state.lastDate === yesterday) state.streak++;
     else if (state.lastDate !== today) state.streak = 1;
     state.lastDate = today;
