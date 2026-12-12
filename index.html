@@ -1336,6 +1336,16 @@ async function loadFromFirestore() {
     var doc = await db.collection('users').doc(fbUser.uid).get();
     if (doc.exists) {
       var d = doc.data();
+      // 서버에서 리셋된 경우 localStorage도 초기화
+      if (d.stats && Object.keys(d.stats).length === 0) {
+        state.stats = { total: 0, correct: 0, types: {}, daily: {} };
+        state.streak = 0;
+        state.lastDate = '';
+        localStorage.removeItem('solvedQ');
+        localStorage.removeItem('wrongNotes');
+        localStorage.removeItem('adaptiveHistory');
+        try { updateFreeLimitStatus(); } catch(e) {}
+      }
       // 전체 통계 복원
       if (d.stats) {
         state.stats.total = d.stats.total || 0;
