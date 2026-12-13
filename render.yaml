@@ -2,7 +2,6 @@ services:
   - type: web
     name: suneung-math-past
     runtime: python
-    rootDir: 수능_기출문제
     buildCommand: pip install -r requirements.txt
     startCommand: python server.py
     envVars:
