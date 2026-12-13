@@ -53,9 +53,7 @@ def load_question_bank():
         end = content.rfind(']') + 1
         if start >= 0 and end > 0:
             json_str = content[start:end]
-            # JS 주석 제거 (// 한 줄 주석)
-            json_str = re.sub(r'//.*?$', '', json_str, flags=re.MULTILINE)
-            question_bank = json.loads(json_str, strict=False)
+            question_bank = json.loads(json_str)
 
             # 인덱스 미리 계산
             question_ids = {}
