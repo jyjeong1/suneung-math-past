@@ -224,10 +224,11 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
             available = filter_questions(
                 question_bank, q_type, year, exam, difficulty, exclude_set)
 
-            # 부족하면 exclude 무시
-            if len(available) < count:
-                available = filter_questions(
-                    question_bank, q_type, year, exam, difficulty)
+            # 부족하면 난이도 제한 해제 (exclude 유지)
+            if len(available) < count and exclude_set:
+                available = [q for q in filter_questions(
+                    question_bank, q_type, year, exam, '')
+                    if get_qid(q) not in exclude_set]
 
             selected = random.sample(available, min(count, len(available)))
 
@@ -299,10 +300,11 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
             available = filter_questions(
                 question_bank, q_type, year, exam, difficulty, exclude_set)
 
-            # 부족하면 exclude 무시
-            if len(available) < count:
-                available = filter_questions(
-                    question_bank, q_type, year, exam, difficulty)
+            # 부족하면 난이도 제한 해제 (exclude 유지)
+            if len(available) < count and exclude_set:
+                available = [q for q in filter_questions(
+                    question_bank, q_type, year, exam, '')
+                    if get_qid(q) not in exclude_set]
 
             # 비활성화 문제 제외
             available = [q for q in available if not q.get('_disabled')]
