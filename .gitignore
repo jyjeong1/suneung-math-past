@@ -5,3 +5,7 @@ answers_progress.json
 extract_*.py
 fix_*.py
 build_*.py
+verify_answers.py
+verify_results.json
+cleanup_explanations.py
+*.xlsx
