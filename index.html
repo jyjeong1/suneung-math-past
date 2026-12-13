@@ -552,10 +552,11 @@ body {
       <div style="font-size:16px;font-weight:800;">단원별</div>
       <div style="font-size:11px;opacity:0.85;margin-top:4px;">12개 단원 단계별 학습</div>
     </button>
-    <button onclick="tryStartRandom()" style="flex:1;padding:20px 12px;border:1.5px solid rgba(0,212,255,0.6);border-radius:16px;background:linear-gradient(135deg,#0284c7,#00d4ff);color:#fff;cursor:pointer;box-shadow:0 4px 20px rgba(0,212,255,0.3);text-align:center;">
+    <button onclick="tryStartRandom()" style="position:relative;flex:1;padding:20px 12px;border:1.5px solid rgba(0,212,255,0.6);border-radius:16px;background:linear-gradient(135deg,#0284c7,#00d4ff);color:#fff;cursor:pointer;box-shadow:0 4px 20px rgba(0,212,255,0.3);text-align:center;">
       <div style="font-size:28px;margin-bottom:6px;">🎲</div>
       <div style="font-size:16px;font-weight:800;">랜덤출제</div>
       <div style="font-size:11px;opacity:0.85;margin-top:4px;">전 단원 랜덤 5문제</div>
+      <div onclick="event.stopPropagation();resetAllSolved()" style="position:absolute;top:6px;right:8px;font-size:10px;color:rgba(255,255,255,0.7);cursor:pointer;padding:2px 6px;border:1px solid rgba(255,255,255,0.3);border-radius:4px;">Reset</div>
     </button>
   </div>
 
@@ -1385,6 +1386,8 @@ async function init() {
     var status = await res.json();
     state.hasServerKey = status.hasServerKey || false;
     state.questionCount = status.questionCount || 0;
+    window._questionCounts = status.typeCounts || {};
+    window._questionMap = status.qidTypeMap || {};
   } catch(e) { state.hasServerKey = false; }
   updateApiKeyStatus(); updateWeakTypeCard(); updateMembershipUI(); updateFreeLimitStatus(); updatePremiumBanner();
 }
@@ -1698,45 +1701,65 @@ function getMasterProg() { return JSON.parse(localStorage.getItem('masterProg') 
 function saveMasterProg(p) { localStorage.setItem('masterProg', JSON.stringify(p)); }
 
 function getUnitLevel(type) {
-  var p = getMasterProg()[type] || {};
-  var lvs = ['lv1','lv2','lv3'];
-  for (var i = 0; i < lvs.length; i++) {
-    var lv = lvs[i]; var d = p[lv] || {t:0,c:0};
-    if (d.t < 3 || d.c/d.t < 0.8) return lv;
-  }
-  return 'done';
+  var totalByType = (window._questionCounts || {})[type] || 0;
+  var solvedByType = solvedQuestions.filter(function(qid) {
+    var q = (window._questionMap || {})[qid];
+    return q && q._type === type;
+  }).length;
+  if (totalByType > 0 && solvedByType >= totalByType) return 'done';
+  return getAdaptiveDifficulty(type);
+}
+
+function getUnitProgress(type) {
+  var totalByType = (window._questionCounts || {})[type] || 0;
+  var solvedByType = solvedQuestions.filter(function(qid) {
+    var q = (window._questionMap || {})[qid];
+    return q && q._type === type;
+  }).length;
+  return { solved: solvedByType, total: totalByType };
+}
+
+function resetTypeSolved(type) {
+  if (!confirm((TYPE_NAMES[type]||type) + ' 유형의 풀이 기록을 초기화합니다.\n다시 처음부터 풀 수 있습니다.')) return;
+  var qidMap = window._questionMap || {};
+  solvedQuestions = solvedQuestions.filter(function(qid) {
+    var q = qidMap[qid];
+    return !q || q._type !== type;
+  });
+  localStorage.setItem('solvedQ', JSON.stringify(solvedQuestions));
+  if (db && fbUser) { db.collection('users').doc(fbUser.uid).set({ solvedQ: solvedQuestions }, { merge: true }).catch(function(){}); }
+  renderMasterCurriculum();
+}
+
+function resetAllSolved() {
+  if (!confirm('모든 풀이 기록을 초기화합니다.\n모든 문제를 처음부터 다시 풀 수 있습니다.')) return;
+  solvedQuestions = [];
+  localStorage.setItem('solvedQ', JSON.stringify(solvedQuestions));
+  if (db && fbUser) { db.collection('users').doc(fbUser.uid).set({ solvedQ: [] }, { merge: true }).catch(function(){}); }
+  renderMasterCurriculum();
 }
 
 function renderMasterCurriculum() {
   var el = document.getElementById('masterCurriculum'); if (!el) return;
-  var prog = getMasterProg();
-  var lvC = {lv1:'#2196F3',lv2:'#FF9800',lv3:'#F44336'};
-  var lvI = {lv1:'🟢',lv2:'🟠',lv3:'🔴'};
-  var lvN = {lv1:'하',lv2:'중',lv3:'상'};
+  var lvC = {lv1:'#2e7d32',lv2:'#1565c0',lv3:'#e65100',lv4:'#c62828'};
+  var lvN = {lv1:'개념',lv2:'기초',lv3:'수능',lv4:'고난도'};
   var html = '';
   for (var i = 0; i < MASTER_UNITS.length; i++) {
     var u = MASTER_UNITS[i];
     var curLv = getUnitLevel(u.type);
     var done = curLv === 'done';
-    var ud = prog[u.type] || {};
-    var dots = '';
-    ['lv1','lv2','lv3'].forEach(function(lv) {
-      var d = ud[lv] || {t:0,c:0};
-      var ok = d.t >= 3 && (d.t > 0 ? d.c/d.t : 0) >= 0.8;
-      var cur = lv === curLv;
-      var style = 'display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;font-size:10px;margin-right:2px;';
-      if (ok) style += 'background:' + lvC[lv] + ';color:#fff;';
-      else if (cur) style += 'border:2px solid ' + lvC[lv] + ';color:' + lvC[lv] + ';background:rgba(255,255,255,0.1);';
-      else style += 'background:rgba(255,255,255,0.05);color:#555;';
-      dots += '<span style="' + style + '">' + (ok ? '✓' : lvI[lv]) + '</span>';
-    });
-    var col = done ? '#22c55e' : (lvC[curLv] || '#1565c0');
-    var label = done ? '복습' : (lvN[curLv] || '시작');
+    var prog2 = getUnitProgress(u.type);
+    var pct = prog2.total > 0 ? Math.round(prog2.solved / prog2.total * 100) : 0;
+    var dots = '<span style="font-size:11px;color:#aaa;">' + prog2.solved + '/' + prog2.total + ' (' + pct + '%)</span>';
+    var adaptLv = done ? 'lv1' : curLv;
+    var col = done ? '#2e7d32' : (lvC[adaptLv] || '#1565c0');
+    var label = done ? '✅ 완료' : (lvN[adaptLv] || '시작');
     var emoji = done ? '✅' : u.emoji;
+    var reviewBtn = '<span onclick="event.stopPropagation();resetTypeSolved(\'' + u.type + '\')" style="font-size:11px;color:#f97316;cursor:pointer;padding:2px 8px;border:1px solid rgba(249,115,22,0.3);border-radius:6px;margin-left:6px;">복습</span>';
     html += '<button onclick="startMasterUnit(\'' + u.type + '\')" style="width:100%;padding:14px 16px;border:none;border-radius:14px;background:var(--card);text-align:left;cursor:pointer;box-shadow:var(--shadow);border-left:4px solid ' + col + ';">'
       + '<div style="display:flex;align-items:center;gap:10px;"><span style="font-size:24px;">' + emoji + '</span>'
-      + '<div style="flex:1;"><div style="font-size:13px;font-weight:700;color:var(--text);">' + (i+1) + '. ' + u.name + ' <span style="font-size:11px;color:var(--sub);font-weight:400;">' + u.desc + '</span></div>'
-      + '<div style="margin-top:5px;">' + dots + '</div></div>'
+      + '<div style="flex:1;"><div style="font-size:13px;font-weight:700;">' + (i+1) + '. ' + u.name + ' <span style="font-size:11px;color:var(--sub);font-weight:400;">' + u.desc + '</span></div>'
+      + '<div style="margin-top:5px;">' + dots + reviewBtn + '</div></div>'
       + '<span style="font-size:12px;font-weight:700;color:' + col + ';">' + label + ' →</span></div></button>';
   }
   el.innerHTML = html;

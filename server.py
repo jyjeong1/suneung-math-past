@@ -180,6 +180,14 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
             self.send_header('Content-Type', 'application/json')
             self.send_header('Access-Control-Allow-Origin', '*')
             self.end_headers()
+            type_counts = {}
+            qid_type_map = {}
+            for q in question_bank:
+                t = q.get('_type', '')
+                type_counts[t] = type_counts.get(t, 0) + 1
+                qid = q.get('_qid', '')
+                if qid:
+                    qid_type_map[qid] = {'_type': t}
             self.wfile.write(json.dumps({
                 'hasServerKey': bool(SERVER_API_KEY),
                 'dailyLimit': DAILY_LIMIT,
@@ -188,6 +196,8 @@ class AppHandler(http.server.SimpleHTTPRequestHandler):
                 'years': sorted(question_by_year.keys()),
                 'exams': sorted(question_by_exam.keys()),
                 'difficulties': sorted(question_by_diff.keys()),
+                'typeCounts': type_counts,
+                'qidTypeMap': qid_type_map,
             }).encode())
             return
 
