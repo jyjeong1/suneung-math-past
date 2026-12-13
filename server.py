@@ -93,9 +93,13 @@ def load_question_bank():
                   f"{len(question_by_type)}유형, "
                   f"{len(question_by_year)}년도, "
                   f"{len(question_by_exam)}시험, "
-                  f"{len(question_by_diff)}난이도")
+                  f"{len(question_by_diff)}난이도", flush=True)
+        else:
+            print(f"⚠️ questions.js 파싱 실패: start={start}, end={end}", flush=True)
     except Exception as e:
-        print(f"⚠️ 문제은행 로드 실패: {e}")
+        import traceback
+        print(f"⚠️ 문제은행 로드 실패: {e}", flush=True)
+        traceback.print_exc()
 
 
 load_question_bank()
