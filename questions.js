@@ -1,7 +1,7 @@
 const QUESTION_BANK = [
   {
     "_qid": "G-0028",
-    "_type": "basic",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2027,
     "exam": "9월 모의평가",
@@ -65,7 +65,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0032",
-    "_type": "math12_basic",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2027,
     "exam": "9월 모의평가",
@@ -129,7 +129,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0036",
-    "_type": "math12_applied",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2027,
     "exam": "9월 모의평가",
@@ -145,7 +145,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0037",
-    "_type": "math12_applied",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2027,
     "exam": "9월 모의평가",
@@ -385,7 +385,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0001",
-    "_type": "basic",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2027,
     "exam": "6월 모의평가",
@@ -497,7 +497,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0008",
-    "_type": "math12_applied",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2027,
     "exam": "6월 모의평가",
@@ -593,7 +593,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0014",
-    "_type": "math12_advanced",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2027,
     "exam": "6월 모의평가",
@@ -609,7 +609,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0015",
-    "_type": "math12_short",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2027,
     "exam": "6월 모의평가",
@@ -785,7 +785,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0111",
-    "_type": "basic",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2026,
     "exam": "9월 모의평가",
@@ -1169,7 +1169,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0127",
-    "_type": "미분",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2026,
     "exam": "9월 모의평가",
@@ -1184,7 +1184,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0083",
-    "_type": "basic",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2026,
     "exam": "6월 모의평가",
@@ -1248,7 +1248,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0087",
-    "_type": "math12_basic",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2026,
     "exam": "6월 모의평가",
@@ -1344,7 +1344,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0093",
-    "_type": "math12_advanced",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2026,
     "exam": "6월 모의평가",
@@ -1408,7 +1408,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0098",
-    "_type": "math12_short",
+    "_type": "sequence",
     "type": "수열",
     "year": 2026,
     "exam": "6월 모의평가",
@@ -1424,7 +1424,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0099",
-    "_type": "math12_short",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2026,
     "exam": "6월 모의평가",
@@ -1536,7 +1536,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0107",
-    "_type": "geometry",
+    "_type": "space_geometry",
     "type": "벡터",
     "year": 2026,
     "exam": "6월 모의평가",
@@ -1600,7 +1600,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0055",
-    "_type": "basic",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2026,
     "exam": "수능",
@@ -1712,7 +1712,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0062",
-    "_type": "math12_applied",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2026,
     "exam": "수능",
@@ -2048,7 +2048,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0192",
-    "_type": "basic",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2025,
     "exam": "9월 모의평가",
@@ -2192,7 +2192,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0201",
-    "_type": "math12_advanced",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2025,
     "exam": "9월 모의평가",
@@ -2560,7 +2560,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0171",
-    "_type": "math12_applied",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2025,
     "exam": "6월 모의평가",
@@ -2704,7 +2704,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0180",
-    "_type": "math12_short",
+    "_type": "sequence",
     "type": "수열",
     "year": 2025,
     "exam": "6월 모의평가",
@@ -2720,7 +2720,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0181",
-    "_type": "math12_short",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2025,
     "exam": "6월 모의평가",
@@ -2880,7 +2880,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0138",
-    "_type": "basic",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2025,
     "exam": "수능",
@@ -3024,7 +3024,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0148",
-    "_type": "math12_advanced",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2025,
     "exam": "수능",
@@ -3120,7 +3120,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0154",
-    "_type": "math12_short",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2025,
     "exam": "수능",
@@ -3136,7 +3136,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0155",
-    "_type": "math12_short",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2025,
     "exam": "수능",
@@ -3264,7 +3264,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0159",
-    "_type": "이차곡선",
+    "_type": "conic",
     "type": "이차곡선",
     "year": 2025,
     "exam": "수능",
@@ -3279,7 +3279,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0276",
-    "_type": "basic",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2024,
     "exam": "9월 모의평가",
@@ -3471,7 +3471,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0288",
-    "_type": "지수_로그",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2024,
     "exam": "9월 모의평가",
@@ -3710,7 +3710,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0249",
-    "_type": "basic",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2024,
     "exam": "6월 모의평가",
@@ -3822,7 +3822,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0256",
-    "_type": "math12_applied",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2024,
     "exam": "6월 모의평가",
@@ -4334,7 +4334,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0234",
-    "_type": "math12_short",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2024,
     "exam": "수능",
@@ -4494,7 +4494,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0246",
-    "_type": "adv_calculus",
+    "_type": "calculus_diff",
     "type": "적분",
     "year": 2024,
     "exam": "수능",
@@ -4542,7 +4542,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0358",
-    "_type": "basic",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2023,
     "exam": "9월 모의평가",
@@ -4622,7 +4622,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0363",
-    "_type": "math12_applied",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2023,
     "exam": "9월 모의평가",
@@ -4686,7 +4686,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0367",
-    "_type": "math12_applied",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2023,
     "exam": "9월 모의평가",
@@ -4814,7 +4814,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0375",
-    "_type": "math12_short",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2023,
     "exam": "9월 모의평가",
@@ -4894,7 +4894,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0380",
-    "_type": "geometry",
+    "_type": "space_geometry",
     "type": "벡터",
     "year": 2023,
     "exam": "9월 모의평가",
@@ -4958,7 +4958,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0331",
-    "_type": "basic",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2023,
     "exam": "6월 모의평가",
@@ -5182,7 +5182,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0345",
-    "_type": "math12_short",
+    "_type": "sequence",
     "type": "수열",
     "year": 2023,
     "exam": "6월 모의평가",
@@ -5614,7 +5614,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0320",
-    "_type": "math12_short",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2023,
     "exam": "수능",
@@ -5790,7 +5790,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0464",
-    "_type": "basic",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2022,
     "exam": "9월 모의평가",
@@ -6190,7 +6190,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0477",
-    "_type": "지수_로그",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2022,
     "exam": "9월 모의평가",
@@ -6205,7 +6205,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0437",
-    "_type": "basic",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2022,
     "exam": "6월 모의평가",
@@ -6349,7 +6349,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0446",
-    "_type": "math12_advanced",
+    "_type": "sequence",
     "type": "수열",
     "year": 2022,
     "exam": "6월 모의평가",
@@ -6445,7 +6445,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0452",
-    "_type": "math12_short",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2022,
     "exam": "6월 모의평가",
@@ -6605,7 +6605,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0463",
-    "_type": "adv_calculus",
+    "_type": "calculus_diff",
     "type": "벡터",
     "year": 2022,
     "exam": "6월 모의평가",
@@ -6637,7 +6637,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0388",
-    "_type": "math12_applied",
+    "_type": "calculus_diff",
     "type": "적분",
     "year": 2022,
     "exam": "예시문항",
@@ -6813,7 +6813,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0411",
-    "_type": "삼각함수",
+    "_type": "trigonometry",
     "type": "삼각함수",
     "year": 2022,
     "exam": "예시문항",
@@ -6828,7 +6828,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0412",
-    "_type": "적분",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2022,
     "exam": "예시문항",
@@ -6843,7 +6843,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0413",
-    "_type": "함수의_극한_연속",
+    "_type": "limit_continuity",
     "type": "함수의 극한·연속",
     "year": 2022,
     "exam": "예시문항",
@@ -6858,7 +6858,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0414",
-    "_type": "삼각함수",
+    "_type": "trigonometry",
     "type": "삼각함수",
     "year": 2022,
     "exam": "예시문항",
@@ -6873,7 +6873,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0422",
-    "_type": "수열",
+    "_type": "sequence",
     "type": "수열",
     "year": 2022,
     "exam": "예시문항",
@@ -6888,7 +6888,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0423",
-    "_type": "미분",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2022,
     "exam": "예시문항",
@@ -6903,7 +6903,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0424",
-    "_type": "지수_로그",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2022,
     "exam": "예시문항",
@@ -6918,7 +6918,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0425",
-    "_type": "미분",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2022,
     "exam": "예시문항",
@@ -6933,7 +6933,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0429",
-    "_type": "벡터",
+    "_type": "vector",
     "type": "벡터",
     "year": 2022,
     "exam": "예시문항",
@@ -6948,7 +6948,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0430",
-    "_type": "미분",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2022,
     "exam": "예시문항",
@@ -6963,7 +6963,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0431",
-    "_type": "이차곡선",
+    "_type": "conic",
     "type": "이차곡선",
     "year": 2022,
     "exam": "예시문항",
@@ -6978,7 +6978,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0432",
-    "_type": "적분",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2022,
     "exam": "예시문항",
@@ -6993,7 +6993,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0384",
-    "_type": "basic",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2022,
     "exam": "수능",
@@ -7105,7 +7105,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0394",
-    "_type": "math12_advanced",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2022,
     "exam": "수능",
@@ -7249,7 +7249,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0590",
-    "_type": "math_ga",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2021,
     "exam": "9월 모의평가",
@@ -7297,7 +7297,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0592",
-    "_type": "math_ga",
+    "_type": "probability",
     "type": "확률",
     "year": 2021,
     "exam": "9월 모의평가",
@@ -7329,7 +7329,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0593",
-    "_type": "math_ga",
+    "_type": "sequence",
     "type": "수열의 극한·급수",
     "year": 2021,
     "exam": "9월 모의평가",
@@ -7361,7 +7361,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0618",
-    "_type": "math_na",
+    "_type": "probability",
     "type": "확률",
     "year": 2021,
     "exam": "9월 모의평가",
@@ -7377,7 +7377,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0594",
-    "_type": "math_ga",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2021,
     "exam": "9월 모의평가",
@@ -7521,7 +7521,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0623",
-    "_type": "math_na",
+    "_type": "sequence",
     "type": "수열",
     "year": 2021,
     "exam": "9월 모의평가",
@@ -7633,7 +7633,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0602",
-    "_type": "math_ga",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2021,
     "exam": "9월 모의평가",
@@ -7745,7 +7745,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0606",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2021,
     "exam": "9월 모의평가",
@@ -7761,7 +7761,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0630",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2021,
     "exam": "9월 모의평가",
@@ -7793,7 +7793,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0631",
-    "_type": "math_na",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2021,
     "exam": "9월 모의평가",
@@ -7857,7 +7857,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0610",
-    "_type": "math_ga",
+    "_type": "probability",
     "type": "통계",
     "year": 2021,
     "exam": "9월 모의평가",
@@ -7873,7 +7873,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0633",
-    "_type": "math_na",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2021,
     "exam": "9월 모의평가",
@@ -7905,7 +7905,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0634",
-    "_type": "math_na",
+    "_type": "probability",
     "type": "통계",
     "year": 2021,
     "exam": "9월 모의평가",
@@ -7985,7 +7985,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0540",
-    "_type": "math_ga",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2021,
     "exam": "6월 모의평가",
@@ -8161,7 +8161,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0569",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2021,
     "exam": "6월 모의평가",
@@ -8273,7 +8273,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0550",
-    "_type": "math_ga",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2021,
     "exam": "6월 모의평가",
@@ -8369,7 +8369,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0575",
-    "_type": "math_na",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2021,
     "exam": "6월 모의평가",
@@ -8417,7 +8417,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0554",
-    "_type": "math_ga",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2021,
     "exam": "6월 모의평가",
@@ -8465,7 +8465,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0579",
-    "_type": "math_na",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2021,
     "exam": "6월 모의평가",
@@ -8497,7 +8497,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0580",
-    "_type": "math_na",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2021,
     "exam": "6월 모의평가",
@@ -8513,7 +8513,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0557",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2021,
     "exam": "6월 모의평가",
@@ -8561,7 +8561,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0582",
-    "_type": "math_na",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2021,
     "exam": "6월 모의평가",
@@ -8673,7 +8673,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0586",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2021,
     "exam": "6월 모의평가",
@@ -8753,7 +8753,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0545",
-    "_type": "지수_로그",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2021,
     "exam": "6월 모의평가",
@@ -8768,7 +8768,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0490",
-    "_type": "math_ga",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2021,
     "exam": "수능",
@@ -8784,7 +8784,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0513",
-    "_type": "math_na",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2021,
     "exam": "수능",
@@ -8864,7 +8864,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0493",
-    "_type": "math_ga",
+    "_type": "probability",
     "type": "확률",
     "year": 2021,
     "exam": "수능",
@@ -8896,7 +8896,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0494",
-    "_type": "math_ga",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2021,
     "exam": "수능",
@@ -8912,7 +8912,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0517",
-    "_type": "math_na",
+    "_type": "probability",
     "type": "확률",
     "year": 2021,
     "exam": "수능",
@@ -8960,7 +8960,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0496",
-    "_type": "math_ga",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2021,
     "exam": "수능",
@@ -9104,7 +9104,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0525",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2021,
     "exam": "수능",
@@ -9312,7 +9312,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0506",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2021,
     "exam": "수능",
@@ -9328,7 +9328,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0533",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2021,
     "exam": "수능",
@@ -9520,7 +9520,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0500",
-    "_type": "지수_로그",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2021,
     "exam": "수능",
@@ -9535,7 +9535,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0519",
-    "_type": "지수_로그",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2021,
     "exam": "수능",
@@ -9550,7 +9550,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0536",
-    "_type": "미분",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2021,
     "exam": "수능",
@@ -9581,7 +9581,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0760",
-    "_type": "math_na",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2020,
     "exam": "9월 모의평가",
@@ -9613,7 +9613,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0761",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2020,
     "exam": "9월 모의평가",
@@ -9709,7 +9709,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0764",
-    "_type": "math_na",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2020,
     "exam": "9월 모의평가",
@@ -9725,7 +9725,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0741",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2020,
     "exam": "9월 모의평가",
@@ -9837,7 +9837,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0745",
-    "_type": "math_ga",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2020,
     "exam": "9월 모의평가",
@@ -9869,7 +9869,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0768",
-    "_type": "math_na",
+    "_type": "sequence",
     "type": "수열",
     "year": 2020,
     "exam": "9월 모의평가",
@@ -9885,7 +9885,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0747",
-    "_type": "math_ga",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2020,
     "exam": "9월 모의평가",
@@ -9997,7 +9997,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0772",
-    "_type": "math_na",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2020,
     "exam": "9월 모의평가",
@@ -10109,7 +10109,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0776",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2020,
     "exam": "9월 모의평가",
@@ -10125,7 +10125,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0754",
-    "_type": "math_ga",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2020,
     "exam": "9월 모의평가",
@@ -10221,7 +10221,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0780",
-    "_type": "math_na",
+    "_type": "sequence",
     "type": "수열",
     "year": 2020,
     "exam": "9월 모의평가",
@@ -10237,7 +10237,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0781",
-    "_type": "math_na",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2020,
     "exam": "9월 모의평가",
@@ -10349,7 +10349,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0763",
-    "_type": "경우의_수",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2020,
     "exam": "9월 모의평가",
@@ -10364,7 +10364,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0688",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2020,
     "exam": "6월 모의평가",
@@ -10380,7 +10380,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0711",
-    "_type": "math_na",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2020,
     "exam": "6월 모의평가",
@@ -10444,7 +10444,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0713",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2020,
     "exam": "6월 모의평가",
@@ -10476,7 +10476,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0692",
-    "_type": "math_ga",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2020,
     "exam": "6월 모의평가",
@@ -10604,7 +10604,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0697",
-    "_type": "math_ga",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2020,
     "exam": "6월 모의평가",
@@ -10732,7 +10732,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0722",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2020,
     "exam": "6월 모의평가",
@@ -10812,7 +10812,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0703",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2020,
     "exam": "6월 모의평가",
@@ -10892,7 +10892,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0727",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2020,
     "exam": "6월 모의평가",
@@ -10940,7 +10940,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0708",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2020,
     "exam": "6월 모의평가",
@@ -10956,7 +10956,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0729",
-    "_type": "math_na",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2020,
     "exam": "6월 모의평가",
@@ -10988,7 +10988,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0730",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2020,
     "exam": "6월 모의평가",
@@ -11052,7 +11052,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0733",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2020,
     "exam": "6월 모의평가",
@@ -11084,7 +11084,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0716",
-    "_type": "지수_로그",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2020,
     "exam": "6월 모의평가",
@@ -11115,7 +11115,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0662",
-    "_type": "math_na",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2020,
     "exam": "수능",
@@ -11147,7 +11147,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0663",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2020,
     "exam": "수능",
@@ -11195,7 +11195,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0641",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2020,
     "exam": "수능",
@@ -11259,7 +11259,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0666",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2020,
     "exam": "수능",
@@ -11307,7 +11307,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0645",
-    "_type": "math_ga",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2020,
     "exam": "수능",
@@ -11483,7 +11483,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0650",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2020,
     "exam": "수능",
@@ -11643,7 +11643,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0679",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2020,
     "exam": "수능",
@@ -11755,7 +11755,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0684",
-    "_type": "math_na",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2020,
     "exam": "수능",
@@ -11835,7 +11835,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0661",
-    "_type": "math_ga",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2020,
     "exam": "수능",
@@ -11851,7 +11851,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0687",
-    "_type": "math_na",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2020,
     "exam": "수능",
@@ -11867,7 +11867,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0681",
-    "_type": "통계",
+    "_type": "statistics",
     "type": "통계",
     "year": 2020,
     "exam": "수능",
@@ -11898,7 +11898,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0911",
-    "_type": "math_na",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2019,
     "exam": "9월 모의평가",
@@ -11930,7 +11930,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0912",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2019,
     "exam": "9월 모의평가",
@@ -12026,7 +12026,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0915",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2019,
     "exam": "9월 모의평가",
@@ -12058,7 +12058,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0916",
-    "_type": "math_na",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2019,
     "exam": "9월 모의평가",
@@ -12074,7 +12074,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0917",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2019,
     "exam": "9월 모의평가",
@@ -12234,7 +12234,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0898",
-    "_type": "math_ga",
+    "_type": "vector",
     "type": "벡터",
     "year": 2019,
     "exam": "9월 모의평가",
@@ -12362,7 +12362,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0903",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2019,
     "exam": "9월 모의평가",
@@ -12426,7 +12426,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0929",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "함수와 그래프",
     "year": 2019,
     "exam": "9월 모의평가",
@@ -12538,7 +12538,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0933",
-    "_type": "math_na",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2019,
     "exam": "9월 모의평가",
@@ -12602,7 +12602,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0927",
-    "_type": "경우의_수",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2019,
     "exam": "9월 모의평가",
@@ -12617,7 +12617,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0834",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2019,
     "exam": "6월 모의평가",
@@ -12633,7 +12633,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0862",
-    "_type": "math_na",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2019,
     "exam": "6월 모의평가",
@@ -12697,7 +12697,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0864",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2019,
     "exam": "6월 모의평가",
@@ -12857,7 +12857,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0868",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "함수와 그래프",
     "year": 2019,
     "exam": "6월 모의평가",
@@ -12889,7 +12889,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0844",
-    "_type": "math_ga",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2019,
     "exam": "6월 모의평가",
@@ -12921,7 +12921,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0845",
-    "_type": "math_ga",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2019,
     "exam": "6월 모의평가",
@@ -13033,7 +13033,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0874",
-    "_type": "math_na",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2019,
     "exam": "6월 모의평가",
@@ -13161,7 +13161,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0878",
-    "_type": "math_na",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2019,
     "exam": "6월 모의평가",
@@ -13193,7 +13193,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0879",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2019,
     "exam": "6월 모의평가",
@@ -13241,7 +13241,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0855",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2019,
     "exam": "6월 모의평가",
@@ -13289,7 +13289,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0857",
-    "_type": "math_ga",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2019,
     "exam": "6월 모의평가",
@@ -13305,7 +13305,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0883",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2019,
     "exam": "6월 모의평가",
@@ -13449,7 +13449,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0882",
-    "_type": "경우의_수",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2019,
     "exam": "6월 모의평가",
@@ -13480,7 +13480,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0810",
-    "_type": "math_na",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2019,
     "exam": "수능",
@@ -13512,7 +13512,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0811",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2019,
     "exam": "수능",
@@ -13592,7 +13592,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0814",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2019,
     "exam": "수능",
@@ -13656,7 +13656,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0792",
-    "_type": "math_ga",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2019,
     "exam": "수능",
@@ -13672,7 +13672,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0816",
-    "_type": "math_na",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2019,
     "exam": "수능",
@@ -13976,7 +13976,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0802",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2019,
     "exam": "수능",
@@ -14072,7 +14072,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0829",
-    "_type": "math_na",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2019,
     "exam": "수능",
@@ -14120,7 +14120,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0830",
-    "_type": "math_na",
+    "_type": "calculus_int",
     "type": "미분",
     "year": 2019,
     "exam": "수능",
@@ -14216,7 +14216,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0813",
-    "_type": "수열",
+    "_type": "sequence",
     "type": "수열",
     "year": 2019,
     "exam": "수능",
@@ -14231,7 +14231,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0826",
-    "_type": "경우의_수",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2019,
     "exam": "수능",
@@ -14262,7 +14262,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1061",
-    "_type": "math_na",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2018,
     "exam": "9월 모의평가",
@@ -14310,7 +14310,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1040",
-    "_type": "math_ga",
+    "_type": "probability",
     "type": "확률",
     "year": 2018,
     "exam": "9월 모의평가",
@@ -14390,7 +14390,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1044",
-    "_type": "math_ga",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2018,
     "exam": "9월 모의평가",
@@ -14438,7 +14438,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1066",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2018,
     "exam": "9월 모의평가",
@@ -14470,7 +14470,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1046",
-    "_type": "math_ga",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2018,
     "exam": "9월 모의평가",
@@ -14566,7 +14566,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1049",
-    "_type": "math_ga",
+    "_type": "probability",
     "type": "통계",
     "year": 2018,
     "exam": "9월 모의평가",
@@ -14598,7 +14598,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1072",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2018,
     "exam": "9월 모의평가",
@@ -14726,7 +14726,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1055",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2018,
     "exam": "9월 모의평가",
@@ -14854,7 +14854,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1081",
-    "_type": "math_na",
+    "_type": "probability",
     "type": "통계",
     "year": 2018,
     "exam": "9월 모의평가",
@@ -14918,7 +14918,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1041",
-    "_type": "지수_로그",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2018,
     "exam": "9월 모의평가",
@@ -14933,7 +14933,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1076",
-    "_type": "경우의_수",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2018,
     "exam": "9월 모의평가",
@@ -14964,7 +14964,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1012",
-    "_type": "math_na",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2018,
     "exam": "6월 모의평가",
@@ -14996,7 +14996,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1013",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2018,
     "exam": "6월 모의평가",
@@ -15044,7 +15044,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0990",
-    "_type": "math_ga",
+    "_type": "probability",
     "type": "확률",
     "year": 2018,
     "exam": "6월 모의평가",
@@ -15076,7 +15076,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1015",
-    "_type": "math_na",
+    "_type": "probability",
     "type": "확률",
     "year": 2018,
     "exam": "6월 모의평가",
@@ -15092,7 +15092,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0992",
-    "_type": "math_ga",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2018,
     "exam": "6월 모의평가",
@@ -15108,7 +15108,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1016",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2018,
     "exam": "6월 모의평가",
@@ -15124,7 +15124,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0993",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2018,
     "exam": "6월 모의평가",
@@ -15220,7 +15220,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1019",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "함수와 그래프",
     "year": 2018,
     "exam": "6월 모의평가",
@@ -15252,7 +15252,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1020",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2018,
     "exam": "6월 모의평가",
@@ -15284,7 +15284,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1021",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "함수와 그래프",
     "year": 2018,
     "exam": "6월 모의평가",
@@ -15300,7 +15300,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1000",
-    "_type": "math_ga",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2018,
     "exam": "6월 모의평가",
@@ -15380,7 +15380,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1025",
-    "_type": "math_na",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2018,
     "exam": "6월 모의평가",
@@ -15412,7 +15412,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1003",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2018,
     "exam": "6월 모의평가",
@@ -15428,7 +15428,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1026",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2018,
     "exam": "6월 모의평가",
@@ -15508,7 +15508,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1006",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2018,
     "exam": "6월 모의평가",
@@ -15556,7 +15556,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1008",
-    "_type": "math_ga",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2018,
     "exam": "6월 모의평가",
@@ -15572,7 +15572,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1031",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "집합·명제",
     "year": 2018,
     "exam": "6월 모의평가",
@@ -15700,7 +15700,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1036",
-    "_type": "math_na",
+    "_type": "calculus_diff",
     "type": "적분",
     "year": 2018,
     "exam": "6월 모의평가",
@@ -15716,7 +15716,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1017",
-    "_type": "경우의_수",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2018,
     "exam": "6월 모의평가",
@@ -15731,7 +15731,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1029",
-    "_type": "경우의_수",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2018,
     "exam": "6월 모의평가",
@@ -15762,7 +15762,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0961",
-    "_type": "math_na",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2018,
     "exam": "수능",
@@ -15794,7 +15794,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0962",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2018,
     "exam": "수능",
@@ -15842,7 +15842,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0938",
-    "_type": "math_ga",
+    "_type": "probability",
     "type": "확률",
     "year": 2018,
     "exam": "수능",
@@ -15874,7 +15874,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0940",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2018,
     "exam": "수능",
@@ -15954,7 +15954,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0966",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2018,
     "exam": "수능",
@@ -15986,7 +15986,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0967",
-    "_type": "math_na",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2018,
     "exam": "수능",
@@ -16034,7 +16034,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0969",
-    "_type": "math_na",
+    "_type": "calculus_int",
     "type": "함수와 그래프",
     "year": 2018,
     "exam": "수능",
@@ -16050,7 +16050,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0970",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2018,
     "exam": "수능",
@@ -16114,7 +16114,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0947",
-    "_type": "math_ga",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2018,
     "exam": "수능",
@@ -16162,7 +16162,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0975",
-    "_type": "math_na",
+    "_type": "probability",
     "type": "통계",
     "year": 2018,
     "exam": "수능",
@@ -16226,7 +16226,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0977",
-    "_type": "math_na",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2018,
     "exam": "수능",
@@ -16258,7 +16258,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0953",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2018,
     "exam": "수능",
@@ -16322,7 +16322,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0980",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2018,
     "exam": "수능",
@@ -16514,7 +16514,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0968",
-    "_type": "확률",
+    "_type": "probability",
     "type": "확률",
     "year": 2018,
     "exam": "수능",
@@ -16529,7 +16529,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-0978",
-    "_type": "경우의_수",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2018,
     "exam": "수능",
@@ -16560,7 +16560,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1209",
-    "_type": "math_na",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2017,
     "exam": "9월 모의평가",
@@ -16576,7 +16576,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1184",
-    "_type": "math_ga",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2017,
     "exam": "9월 모의평가",
@@ -16592,7 +16592,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1210",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2017,
     "exam": "9월 모의평가",
@@ -16688,7 +16688,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1188",
-    "_type": "math_ga",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2017,
     "exam": "9월 모의평가",
@@ -16736,7 +16736,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1214",
-    "_type": "math_na",
+    "_type": "probability",
     "type": "확률",
     "year": 2017,
     "exam": "9월 모의평가",
@@ -16864,7 +16864,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1217",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2017,
     "exam": "9월 모의평가",
@@ -16896,7 +16896,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1195",
-    "_type": "math_ga",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2017,
     "exam": "9월 모의평가",
@@ -17056,7 +17056,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1223",
-    "_type": "미분",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2017,
     "exam": "9월 모의평가",
@@ -17087,7 +17087,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1202",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2017,
     "exam": "9월 모의평가",
@@ -17119,7 +17119,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1225",
-    "_type": "math_na",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2017,
     "exam": "9월 모의평가",
@@ -17231,7 +17231,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1229",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2017,
     "exam": "9월 모의평가",
@@ -17295,7 +17295,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1224",
-    "_type": "경우의_수",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2017,
     "exam": "9월 모의평가",
@@ -17342,7 +17342,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1161",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2017,
     "exam": "6월 모의평가",
@@ -17358,7 +17358,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1136",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2017,
     "exam": "6월 모의평가",
@@ -17438,7 +17438,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1139",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2017,
     "exam": "6월 모의평가",
@@ -17470,7 +17470,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1165",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2017,
     "exam": "6월 모의평가",
@@ -17566,7 +17566,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1168",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2017,
     "exam": "6월 모의평가",
@@ -17614,7 +17614,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1146",
-    "_type": "math_ga",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2017,
     "exam": "6월 모의평가",
@@ -17630,7 +17630,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1170",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2017,
     "exam": "6월 모의평가",
@@ -17662,7 +17662,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1171",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2017,
     "exam": "6월 모의평가",
@@ -17694,7 +17694,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1149",
-    "_type": "math_ga",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2017,
     "exam": "6월 모의평가",
@@ -17710,7 +17710,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1172",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2017,
     "exam": "6월 모의평가",
@@ -17806,7 +17806,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1175",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2017,
     "exam": "6월 모의평가",
@@ -17902,7 +17902,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1179",
-    "_type": "math_na",
+    "_type": "limit_continuity",
     "type": "함수와 그래프",
     "year": 2017,
     "exam": "6월 모의평가",
@@ -18014,7 +18014,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1141",
-    "_type": "경우의_수",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2017,
     "exam": "6월 모의평가",
@@ -18029,7 +18029,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1155",
-    "_type": "지수_로그",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2017,
     "exam": "6월 모의평가",
@@ -18044,7 +18044,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1164",
-    "_type": "경우의_수",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2017,
     "exam": "6월 모의평가",
@@ -18059,7 +18059,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1177",
-    "_type": "경우의_수",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2017,
     "exam": "6월 모의평가",
@@ -18090,7 +18090,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1109",
-    "_type": "math_na",
+    "_type": "exp_log",
     "type": "지수·로그",
     "year": 2017,
     "exam": "수능",
@@ -18122,7 +18122,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1110",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2017,
     "exam": "수능",
@@ -18234,7 +18234,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1088",
-    "_type": "math_ga",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2017,
     "exam": "수능",
@@ -18298,7 +18298,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1115",
-    "_type": "math_na",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2017,
     "exam": "수능",
@@ -18314,7 +18314,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1092",
-    "_type": "math_ga",
+    "_type": "calculus_diff",
     "type": "미분",
     "year": 2017,
     "exam": "수능",
@@ -18554,7 +18554,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1124",
-    "_type": "math_na",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2017,
     "exam": "수능",
@@ -18602,7 +18602,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1101",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2017,
     "exam": "수능",
@@ -18618,7 +18618,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1126",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2017,
     "exam": "수능",
@@ -18682,7 +18682,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1128",
-    "_type": "math_na",
+    "_type": "basic",
     "type": "집합·명제",
     "year": 2017,
     "exam": "수능",
@@ -18746,7 +18746,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1105",
-    "_type": "math_ga",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2017,
     "exam": "수능",
@@ -18762,7 +18762,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1131",
-    "_type": "math_na",
+    "_type": "counting",
     "type": "경우의 수",
     "year": 2017,
     "exam": "수능",
@@ -18858,7 +18858,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1091",
-    "_type": "적분",
+    "_type": "calculus_int",
     "type": "적분",
     "year": 2017,
     "exam": "수능",
@@ -18873,7 +18873,7 @@ const QUESTION_BANK = [
   },
   {
     "_qid": "G-1116",
-    "_type": "확률",
+    "_type": "probability",
     "type": "확률",
     "year": 2017,
     "exam": "수능",
