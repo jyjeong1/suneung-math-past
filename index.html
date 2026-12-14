@@ -536,7 +536,7 @@ body {
   <div style="display:flex; align-items:center; gap:10px;">
     <div class="streak" id="streakDisplay">🔥 0일 연속</div>
     <div style="font-size:11px; color:#ffd700; opacity:0.9;" id="badgeSummary"></div>
-    <a href="https://suneung-english-ai.onrender.com/hub.html" style="display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#a0a0cc;font-size:11px;padding:4px 10px;border-radius:8px;text-decoration:none;white-space:nowrap;" title="Prof.AI 허브">🏠 허브</a>
+    <a href="https://suneung-english-ai.onrender.com/hub.html?subscribe=1" style="display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#a0a0cc;font-size:11px;padding:4px 10px;border-radius:8px;text-decoration:none;white-space:nowrap;" title="Prof.AI 허브">🏠 허브</a>
     <button id="loginBtn" onclick="handleLogin()" style="background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.4); color:#ffd700; font-size:12px; padding:4px 10px; border-radius:8px; cursor:pointer; display:none;">Google 로그인</button>
     <span id="userBadge" style="font-size:12px; color:#ffd700; display:none; cursor:pointer;" onclick="handleLogout()"></span>
   </div>
@@ -712,7 +712,7 @@ body {
       <div>✅ 전 레벨 · AI 해설 무제한</div>
       <div style="margin-top:8px; color:var(--neon-green);">✅ 기출문제는 무료 무제한!</div>
     </div>
-    <a href="https://suneung-english-ai.onrender.com/hub.html" class="submit-btn primary" style="display:block;text-align:center;font-size:15px;padding:14px;text-decoration:none;background:linear-gradient(135deg,#0055d4,#a855f7);color:#fff;border-radius:12px;font-weight:700;">🏠 Prof.AI 허브에서 구독하기</a>
+    <a href="https://suneung-english-ai.onrender.com/hub.html?subscribe=1" class="submit-btn primary" style="display:block;text-align:center;font-size:15px;padding:14px;text-decoration:none;background:linear-gradient(135deg,#0055d4,#a855f7);color:#fff;border-radius:12px;font-weight:700;">🏠 Prof.AI 허브에서 구독하기</a>
     <button class="submit-btn" style="background:var(--border); color:var(--text); margin-top:8px;" onclick="document.getElementById('paymentModal').classList.remove('active')">닫기</button>
   </div>
 </div>
@@ -2460,7 +2460,7 @@ function updateMembershipUI() {
     info.innerHTML = '<div style="background:rgba(21,101,192,0.08); border-radius:10px; padding:14px; font-size:13px; line-height:1.7;"><div style="font-weight:700; margin-bottom:4px;">💎 프리미엄 회원</div><div>✅ 단원별 + 랜덤출제 하루 30문제</div><div>✅ 전 난이도 사용</div></div>';
   } else {
     badge.textContent = '무료'; badge.style.background = 'var(--border)'; badge.style.color = 'var(--sub)';
-    info.innerHTML = '<div style="background:var(--bg); border-radius:10px; padding:14px; font-size:13px; line-height:1.7;"><div style="font-weight:700; margin-bottom:8px;">현재: 무료 회원</div><div style="margin-bottom:4px;">📚 단원별 + 랜덤출제 — 하루 <strong>5문제</strong></div><div style="margin-bottom:12px;">🟢🟠🔴 전 난이도 — 무료</div><div style="background:rgba(21,101,192,0.1); border-radius:8px; padding:12px; margin-bottom:12px;"><div style="font-weight:700; color:#1565c0; margin-bottom:6px;">💎 <a href=\"https://suneung-english-ai.onrender.com/hub.html\" style=\"display:block;text-align:center;font-size:13px;padding:10px;text-decoration:none;background:linear-gradient(135deg,#0055d4,#a855f7);color:#fff;border-radius:10px;font-weight:600;margin-top:8px;\">🏠 허브에서 구독하기</a></div>';
+    info.innerHTML = '<div style="background:var(--bg); border-radius:10px; padding:14px; font-size:13px; line-height:1.7;"><div style="font-weight:700; margin-bottom:8px;">현재: 무료 회원</div><div style="margin-bottom:4px;">📚 단원별 + 랜덤출제 — 하루 <strong>5문제</strong></div><div style="margin-bottom:12px;">🟢🟠🔴 전 난이도 — 무료</div><div style="background:rgba(21,101,192,0.1); border-radius:8px; padding:12px; margin-bottom:12px;"><div style="font-weight:700; color:#1565c0; margin-bottom:6px;">💎 <a href=\"https://suneung-english-ai.onrender.com/hub.html?subscribe=1\" style=\"display:block;text-align:center;font-size:13px;padding:10px;text-decoration:none;background:linear-gradient(135deg,#0055d4,#a855f7);color:#fff;border-radius:10px;font-weight:600;margin-top:8px;\">🏠 허브에서 구독하기</a></div>';
   }
 }
 
