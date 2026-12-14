@@ -1144,7 +1144,6 @@ function initFirebase() {
   auth.onAuthStateChanged(async function(user) {
     fbUser = user;
     isMaster = user && MASTER_EMAILS.includes(user.email);
-    console.log('[AUTH] email:', user && user.email, 'isMaster:', isMaster, 'MASTER_EMAILS:', MASTER_EMAILS);
     if (user) {
       document.getElementById('loginBtn').style.display = 'none';
       document.getElementById('userBadge').style.display = 'block';
