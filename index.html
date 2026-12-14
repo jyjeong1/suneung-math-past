@@ -1050,7 +1050,7 @@ var BADGES = [
   {id:'acc_80',     icon:'🎯', name:'정답률 80%',  desc:'전체 정답률 80% 이상', check: function(s){ return s.stats.total >= 20 && (s.stats.correct/s.stats.total*100) >= 80; }},
   {id:'acc_90',     icon:'💎', name:'정답률 90%',  desc:'전체 정답률 90% 이상', check: function(s){ return s.stats.total >= 30 && (s.stats.correct/s.stats.total*100) >= 90; }},
   {id:'type_all',   icon:'🌟', name:'전 유형 도전', desc:'12유형 모두 풀기', check: function(s){ return Object.keys(s.stats.types||{}).length >= 12; }},
-  {id:'lv3_clear',  icon:'🏆', name:'상급 문제 정답', desc:'상(4점) 문제 정답', check: function(s){ return s.stats.levels && s.stats.levels.lv3 && s.stats.levels.lv3.correct >= 1; }},
+  {id:'lv3_clear',  icon:'🏆', name:'상급 문제 정답', desc:'상(4점) 문제 정답', check: function(s){ return s.stats.appLevels && s.stats.appLevels.lv3 && s.stats.appLevels.lv3.correct >= 1; }},
   {id:'first',      icon:'🌱', name:'첫 걸음',     desc:'첫 문제 풀기', check: function(s){ return s.stats.total >= 1; }},
   {id:'perfect_5',  icon:'✨', name:'5연속 정답',  desc:'연속 5문제 정답', check: function(s){ return s._consecutiveCorrect >= 5; }},
   {id:'daily_10',   icon:'📅', name:'오늘 10문제', desc:'하루에 10문제 풀기', check: function(s){ var t=getKSTToday(); return s.stats.daily && s.stats.daily[t] && s.stats.daily[t].total >= 10; }}
@@ -1303,7 +1303,7 @@ async function syncToFirestore() {
     var todayData = daily[today] || { total: 0, correct: 0 };
     await db.collection('users').doc(fbUser.uid).set({
       displayName: fbUser.displayName || '', email: fbUser.email || '', photoURL: fbUser.photoURL || '',
-      stats: { total: state.stats.total, correct: state.stats.correct, score: state.stats.score || 0, lp: getLPScore(), types: state.stats.types || {}, levels: state.stats.levels || {}, daily: state.stats.daily || {} },
+      stats: { total: state.stats.total, correct: state.stats.correct, score: state.stats.score || 0, lp: getLPScore(), types: state.stats.types || {}, levels: state.stats.levels || {}, appLevels: state.stats.appLevels || {}, daily: state.stats.daily || {} },
       rpScore: getRPScore(), referralCode: getMyReferralCode(),
       streak: state.streak, lastDate: state.lastDate,
       todayTotal: todayData.total, todayCorrect: todayData.correct,
@@ -1355,6 +1355,8 @@ async function loadFromFirestore() {
         state.stats.total = serverTotal;
         state.stats.correct = d.stats.correct || 0;
         state.stats.types = d.stats.types || {};
+        state.stats.levels = (d.stats && d.stats.levels) || state.stats.levels || {};
+        state.stats.appLevels = (d.stats && d.stats.appLevels) || state.stats.appLevels || {};
         state.streak = d.streak || 0;
         state.lastDate = d.lastDate || '';
         if (serverTotal < localTotal) {
@@ -2200,6 +2202,14 @@ function updateStats(type, correct) {
   if (!state.stats.levels) state.stats.levels = {};
   if (!state.stats.levels[qLevel]) state.stats.levels[qLevel] = {total:0, correct:0};
   state.stats.levels[qLevel].total++; if (correct) state.stats.levels[qLevel].correct++;
+  // 앱 전용 레벨별 통계
+  var _appTypes = {}; MASTER_UNITS.forEach(function(u){ _appTypes[u.type] = true; });
+  if (_appTypes[type]) {
+    if (!state.stats.appLevels) state.stats.appLevels = {};
+    if (!state.stats.appLevels[qLevel]) state.stats.appLevels[qLevel] = {total:0, correct:0};
+    state.stats.appLevels[qLevel].total++;
+    if (correct) state.stats.appLevels[qLevel].correct++;
+  }
   if (state._masterType) recordMasterResult(state._masterType, qLevel, correct);
   if (!state.stats.daily) state.stats.daily = {};
   var today = getKSTToday();
@@ -2262,7 +2272,7 @@ function updateStatsDisplay() {
   var lvNames = {lv1:'🟢 하 (2점)', lv2:'🟠 중 (3점)', lv3:'🔴 상 (4점)'};
   var diffHtml = '';
   ['lv1','lv2','lv3'].forEach(function(lv) {
-    var lvData = (state.stats.levels && state.stats.levels[lv]) ? state.stats.levels[lv] : {total:0, correct:0};
+    var lvData = (state.stats.appLevels && state.stats.appLevels[lv]) ? state.stats.appLevels[lv] : {total:0, correct:0};
     var pct = lvData.total > 0 ? Math.round(lvData.correct / lvData.total * 100) : 0;
     diffHtml += '<div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border);"><span style="font-size:14px;font-weight:700;color:' + lvColors[lv] + ';">' + lvNames[lv] + '</span>';
     diffHtml += lvData.total === 0 ? '<span style="font-size:12px; color:var(--sub);">미학습</span>' : '<span style="font-size:13px;">정답률 <b>' + pct + '%</b> (' + lvData.correct + '/' + lvData.total + ')</span>';
@@ -2350,7 +2360,7 @@ function updateHomeStats() {
   var today = getKSTToday();
   var td = (state.stats.daily || {})[today] || {};
   var todayLevels = td.levels || {};
-  var cumulLevels = state.stats.levels || {};
+  var cumulLevels = state.stats.appLevels || {};
   var LEVELS = [
     { id: 'lv1', name: '개념 확인', icon: '🟢', color: '#2e7d32' },
     { id: 'lv2', name: '기초 적용', icon: '🔵', color: '#1565c0' },
