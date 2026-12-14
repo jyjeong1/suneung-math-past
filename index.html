@@ -2208,8 +2208,15 @@ function updateStats(type, correct) {
 function updateStatsDisplay() {
   const stEl = document.getElementById('statTotal');
   if (!stEl) return;
-  stEl.textContent = state.stats.total;
-  var acc = state.stats.total > 0 ? Math.round(state.stats.correct / state.stats.total * 100) : 0;
+  // 이 앱 유형만 집계
+  var APP_TYPES = {};
+  MASTER_UNITS.forEach(function(u) { APP_TYPES[u.type] = true; });
+  var appTotal = 0, appCorrect = 0;
+  for (var tp in (state.stats.types || {})) {
+    if (APP_TYPES[tp]) { appTotal += state.stats.types[tp].total || 0; appCorrect += state.stats.types[tp].correct || 0; }
+  }
+  stEl.textContent = appTotal;
+  var acc = appTotal > 0 ? Math.round(appCorrect / appTotal * 100) : 0;
   document.getElementById('statAccuracy').textContent = acc + '%';
   document.getElementById('statScore').textContent = getTotalScore();
   var lpRpDiv = document.getElementById('lpRpDetail');
@@ -2255,11 +2262,21 @@ function updateStatsDisplay() {
   var days = []; for (var i = 6; i >= 0; i--) { var d = new Date(Date.now() - i * 86400000); days.push(getKSTDate(d)); }
   var daily = state.stats.daily || {};
   var dayNames = ['일','월','화','수','목','금','토'];
+  function appDaily(d) {
+    var dd = daily[d];
+    if (!dd) return {total:0, correct:0};
+    if (dd.types && Object.keys(dd.types).length > 0) {
+      var t=0, c2=0;
+      for (var tp in dd.types) { if (APP_TYPES[tp]) { t += dd.types[tp].total||0; c2 += dd.types[tp].correct||0; } }
+      return {total:t, correct:c2};
+    }
+    return {total: dd.total||0, correct: dd.correct||0};
+  }
 
   var dailyChart = document.getElementById('dailyChart');
-  var maxTotal = Math.max.apply(null, days.map(function(d){ return (daily[d] && daily[d].total) || 0; }).concat([1]));
+  var maxTotal = Math.max.apply(null, days.map(function(d){ return appDaily(d).total; }).concat([1]));
   dailyChart.innerHTML = days.map(function(d) {
-    var cnt = (daily[d] && daily[d].total) || 0;
+    var cnt = appDaily(d).total;
     var h = cnt > 0 ? Math.max(cnt / maxTotal * 100, 8) : 0;
     var dow = dayNames[new Date(d).getDay()];
     var isToday = d === getKSTToday();
@@ -2268,7 +2285,7 @@ function updateStatsDisplay() {
 
   var accChart = document.getElementById('accuracyChart');
   accChart.innerHTML = days.map(function(d) {
-    var dd = daily[d]; var pct2 = dd && dd.total > 0 ? Math.round(dd.correct / dd.total * 100) : -1;
+    var dd = appDaily(d); var pct2 = dd.total > 0 ? Math.round(dd.correct / dd.total * 100) : -1;
     var h2 = pct2 >= 0 ? Math.max(pct2, 8) : 0;
     var color2 = pct2 >= 70 ? 'var(--correct)' : pct2 >= 50 ? 'var(--accent)' : pct2 >= 0 ? 'var(--wrong)' : '#ddd';
     var dow2 = dayNames[new Date(d).getDay()]; var isToday2 = d === getKSTToday();
@@ -2277,7 +2294,7 @@ function updateStatsDisplay() {
 
   // Type stats
   var typeStatsDiv = document.getElementById('typeStats');
-  var typeEntries = Object.entries(state.stats.types);
+  var typeEntries = Object.entries(state.stats.types).filter(function(e){ return APP_TYPES[e[0]]; });
   if (typeEntries.length === 0) {
     typeStatsDiv.innerHTML = '<p style="font-size:13px; color:var(--sub); text-align:center; padding:20px;">아직 풀은 문제가 없습니다</p>';
   } else {
@@ -2291,8 +2308,8 @@ function updateStatsDisplay() {
   // Today
   var todayDiv = document.getElementById('todayDetail');
   var today = getKSTToday();
-  var td = daily[today];
-  if (td && td.total > 0) {
+  var td = appDaily(today);
+  if (td.total > 0) {
     var tAcc = Math.round(td.correct / td.total * 100);
     var html = '<div style="display:flex; justify-content:space-around; margin-bottom:12px;"><div style="text-align:center;"><div style="font-size:24px; font-weight:700; color:var(--primary);">' + td.total + '</div><div style="font-size:11px; color:var(--sub);">문제</div></div><div style="text-align:center;"><div style="font-size:24px; font-weight:700; color:var(--correct);">' + td.correct + '</div><div style="font-size:11px; color:var(--sub);">정답</div></div><div style="text-align:center;"><div style="font-size:24px; font-weight:700; color:' + (tAcc >= 70 ? 'var(--correct)' : 'var(--wrong)') + ';">' + tAcc + '%</div><div style="font-size:11px; color:var(--sub);">정답률</div></div></div>';
     if (td.types) {
