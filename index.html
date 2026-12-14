@@ -1955,10 +1955,10 @@ function submitAnswer() {
     renderKaTeX(expDiv);
     if (!correct && q._retryIndex === undefined) saveWrongNote(q, state.selectedChoice);
     if (q._retryIndex !== undefined) updateRetryResult(correct);
-    updateStats(q._type, correct);
     document.getElementById('submitBtn').style.display = 'none';
     document.getElementById('afterAnswerBtns').style.display = 'flex';
-    document.getElementById('nextBtn').textContent = state._typeTrainingMode ? '다음 문제 →' : state.currentQuestionIndex < quizQueue.length - 1 ? '다음 문제 →' : '다음 문제 →';
+    document.getElementById('nextBtn').textContent = '다음 문제 →';
+    updateStats(q._type || q.type || '', correct);
   } else {
     if (state.answered || state.selectedChoice < 0) return;
     state.answered = true; stopTimer();
@@ -1980,10 +1980,10 @@ function submitAnswer() {
     renderKaTeX(expDiv2);
     if (!correct2 && q._retryIndex === undefined) saveWrongNote(q, state.selectedChoice);
     if (q._retryIndex !== undefined) updateRetryResult(correct2);
-    updateStats(q._type, correct2);
     document.getElementById('submitBtn').style.display = 'none';
     document.getElementById('afterAnswerBtns').style.display = 'flex';
-    document.getElementById('nextBtn').textContent = state._typeTrainingMode ? '다음 문제 →' : state.currentQuestionIndex < quizQueue.length - 1 ? '다음 문제 →' : '다음 문제 →';
+    document.getElementById('nextBtn').textContent = '다음 문제 →';
+    updateStats(q._type || q.type || '', correct2);
   }
 }
 
