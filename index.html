@@ -574,18 +574,18 @@ body {
   <!-- 나의 통계 요약 카드 -->
   <div id="homeStatsCard" style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin-top:14px;cursor:pointer;" onclick="goToStats()">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-      <h3 style="font-size:15px;font-weight:700;">📊 오늘의 학습</h3>
+      <h3 style="font-size:15px;font-weight:700;">📊 나의 학습</h3>
       <span style="font-size:12px;color:var(--primary);font-weight:600;">자세히 보기 →</span>
     </div>
     <div style="display:flex;justify-content:space-around;text-align:center;">
       <div>
-        <div id="homeTodayCount" style="font-size:32px;font-weight:900;color:var(--primary);">0</div>
-        <div style="font-size:11px;color:var(--sub);margin-top:2px;">오늘 푼 문제</div>
+        <div id="homeCumulCount" style="font-size:32px;font-weight:900;color:var(--primary);">0</div>
+        <div style="font-size:11px;color:var(--sub);margin-top:2px;">누적 문제수</div>
       </div>
       <div style="width:1px;background:var(--border);"></div>
       <div>
-        <div id="homeTodayAcc" style="font-size:32px;font-weight:900;color:var(--sub);">-</div>
-        <div style="font-size:11px;color:var(--sub);margin-top:2px;">오늘 정답률</div>
+        <div id="homeCumulAcc" style="font-size:32px;font-weight:900;color:var(--sub);">-</div>
+        <div style="font-size:11px;color:var(--sub);margin-top:2px;">누적 정답률</div>
       </div>
     </div>
   </div>
@@ -1550,7 +1550,7 @@ async function getFromBank(type) {
 var nextQuestionCache = {};
 async function prefetchNextQuestion(type) {
   if (nextQuestionCache[type]) return;
-  try { var q = await getFromBank(type); if (q) nextQuestionCache[type] = q; } catch(e) {}
+  try { var q = await getFromBank(type); if (q) { if (!q._type) q._type = type; nextQuestionCache[type] = q; } } catch(e) {}
 }
 
 // ═══════════════════════════════════════
@@ -1877,7 +1877,8 @@ async function loadQuestion(type) {
     }
   }
   if (nextQuestionCache[type]) {
-    state.currentQuiz = nextQuestionCache[type]; delete nextQuestionCache[type];
+    state.currentQuiz = nextQuestionCache[type]; if (!state.currentQuiz._type) state.currentQuiz._type = type;
+    delete nextQuestionCache[type];
     state.selectedChoice = -1; state.answered = false; renderQuestion();
     prefetchNextQuestion(quizQueue[state.currentQuestionIndex + 1] || type); return;
   }
@@ -1886,6 +1887,7 @@ async function loadQuestion(type) {
   document.getElementById('quizContent').style.display = 'none';
   var bankQ = await getFromBank(type);
   if (bankQ) {
+    if (!bankQ._type) bankQ._type = type;
     state.currentQuiz = bankQ; state.selectedChoice = -1; state.answered = false; renderQuestion();
     prefetchNextQuestion(quizQueue[state.currentQuestionIndex + 1] || type); return;
   }
@@ -2365,21 +2367,14 @@ function goToStats() {
 }
 
 function updateHomeStats() {
-  var today = getKSTToday();
-  var daily = state.stats.daily || {};
-  var dd = daily[today];
-  var todayTotal = 0, todayCorrect = 0;
-  if (dd && dd.types) {
-    Object.entries(dd.types).forEach(function(entry) {
-      if (APP_TYPES[entry[0]]) { todayTotal += entry[1].total || 0; todayCorrect += entry[1].correct || 0; }
-    });
-  } else if (dd) {
-    todayTotal = dd.total || 0; todayCorrect = dd.correct || 0;
-  }
-  var acc = todayTotal > 0 ? Math.round(todayCorrect / todayTotal * 100) : -1;
-  var el1 = document.getElementById('homeTodayCount');
-  if (el1) el1.textContent = todayTotal;
-  var el2 = document.getElementById('homeTodayAcc');
+  var total = 0, correct = 0;
+  Object.entries(state.stats.types || {}).forEach(function(entry) {
+    if (APP_TYPES[entry[0]]) { total += entry[1].total || 0; correct += entry[1].correct || 0; }
+  });
+  var acc = total > 0 ? Math.round(correct / total * 100) : -1;
+  var el1 = document.getElementById('homeCumulCount');
+  if (el1) el1.textContent = total;
+  var el2 = document.getElementById('homeCumulAcc');
   if (el2) {
     el2.textContent = acc >= 0 ? acc + '%' : '-';
     el2.style.color = acc < 0 ? 'var(--sub)' : acc >= 70 ? '#2e7d32' : acc >= 50 ? '#1565c0' : '#c62828';
