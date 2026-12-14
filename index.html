@@ -1294,7 +1294,7 @@ async function syncToFirestore() {
     var todayData = daily[today] || { total: 0, correct: 0 };
     await db.collection('users').doc(fbUser.uid).set({
       displayName: fbUser.displayName || '', email: fbUser.email || '', photoURL: fbUser.photoURL || '',
-      stats: { total: state.stats.total, correct: state.stats.correct, score: state.stats.score || 0, lp: getLPScore(), types: state.stats.types || {} },
+      stats: { total: state.stats.total, correct: state.stats.correct, score: state.stats.score || 0, lp: getLPScore(), types: state.stats.types || {}, levels: state.stats.levels || {}, daily: state.stats.daily || {} },
       rpScore: getRPScore(), referralCode: getMyReferralCode(),
       streak: state.streak, lastDate: state.lastDate,
       todayTotal: todayData.total, todayCorrect: todayData.correct,
