@@ -1675,7 +1675,7 @@ function updateFreeLimitStatus() {
       + '<div style="display:flex;align-items:center;gap:10px;">'
       + '<span style="font-size:24px;">💎</span>'
       + '<div><div style="font-size:14px;font-weight:800;color:#ffd700;">프리미엄 회원</div>'
-      + '<div style="font-size:12px;color:#999;">오늘 ' + remain + '/' + limit + '문제 남음</div>'
+      + '<div style="font-size:12px;color:#999;">' + remain + '문제 남음 (오늘 ' + todayCount + '문제 풀었음)</div>'
       + '</div></div></div>';
   } else {
     el.innerHTML = '<div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:14px 16px;">'
