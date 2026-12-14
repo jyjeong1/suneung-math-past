@@ -1152,10 +1152,12 @@ function initFirebase() {
       loadUserLocalData();
       await loadFromFirestore();
       await loadSolvedFromFirestore();
+      if (isMaster) state.isPremium = true;
       await checkPremiumStatus();
       if (isMaster) state.isPremium = true;
       await loadServerQuizCount();
       updateFreeLimitStatus();
+      updateMembershipUI();
     } else {
       document.getElementById('loginBtn').style.display = 'block';
       document.getElementById('userBadge').style.display = 'none';
