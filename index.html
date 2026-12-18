@@ -1109,7 +1109,6 @@ function initFirebase() {
       loadUserLocalData();
       await loadFromFirestore();
       await loadSolvedFromFirestore();
-      loadWrongNotesFromFirestore();
       if (isMaster) state.isPremium = true;
       await checkPremiumStatus();
       if (isMaster) state.isPremium = true;
@@ -2103,32 +2102,6 @@ function updateTimerDisplay() {
 // ═══════════════════════════════════════
 function getWrongNotes() { return JSON.parse(localStorage.getItem('wrongNotes') || '[]'); }
 
-function syncWrongNotesToFirestore(notes) {
-  if (!fbUser || !db) return;
-  try {
-    db.collection('users').doc(fbUser.uid).set({
-      wrongNotes: notes.slice(0, 100)
-    }, { merge: true }).catch(function(){});
-  } catch(e) {}
-}
-
-function loadWrongNotesFromFirestore() {
-  if (!fbUser || !db) return;
-  db.collection('users').doc(fbUser.uid).get().then(function(doc) {
-    if (doc.exists && doc.data().wrongNotes) {
-      var cloudNotes = doc.data().wrongNotes;
-      var localNotes = getWrongNotes();
-      if (cloudNotes.length >= localNotes.length) {
-        localStorage.setItem('wrongNotes', JSON.stringify(cloudNotes));
-      } else {
-        syncWrongNotesToFirestore(localNotes);
-      }
-    } else if (getWrongNotes().length > 0) {
-      syncWrongNotesToFirestore(getWrongNotes());
-    }
-  }).catch(function(){});
-}
-
 function saveWrongNote(quiz, selectedChoice) {
   var notes = getWrongNotes();
   notes.unshift({
@@ -2143,7 +2116,6 @@ function saveWrongNote(quiz, selectedChoice) {
   });
   if (notes.length > 100) notes.pop();
   localStorage.setItem('wrongNotes', JSON.stringify(notes));
-  syncWrongNotesToFirestore(notes);
 }
 
 function renderWrongNotes() {
@@ -2203,13 +2175,12 @@ function updateRetryResult(correct) {
       notes[q._retryIndex].retriedCorrect = correct;
       if (correct) { addLP(3, '오답재도전 성공'); notes.splice(q._retryIndex, 1); }
       localStorage.setItem('wrongNotes', JSON.stringify(notes));
-      syncWrongNotesToFirestore(notes);
     }
   }
 }
 
 function clearWrongNotes() {
-  if (confirm('오답 노트를 전체 삭제하시겠습니까?')) { localStorage.setItem('wrongNotes', '[]'); syncWrongNotesToFirestore([]); renderWrongNotes(); }
+  if (confirm('오답 노트를 전체 삭제하시겠습니까?')) { localStorage.setItem('wrongNotes', '[]'); renderWrongNotes(); }
 }
 
 // ═══════════════════════════════════════
